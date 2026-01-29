@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>What Would YOU Do?</title>
+
+    <style>
+        body {
+            font-family: "Segoe UI", sans-serif;
+            background: radial-gradient(circle, #1e3c72, #2a5298);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        .container {
+            background: #ffffff;
+            padding: 20px;
+            border-radius: 18px;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+            text-align: center;
+        }
+
+        h1 {
+            margin: 5px 0 10px;
+            color: #2c3e50;
+        }
+
+        /* REAL PLAYING CARD SIZE */
+        .card {
+            position: relative;
+            width: 250px;
+            height: 350px;
+            margin: 15px auto;
+            border-radius: 18px;
+            background: #ffffff;
+            box-shadow: 0 8px 22px rgba(0, 0, 0, 0.25);
+            padding: 18px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-size: 17px;
+            line-height: 1.3;
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.03);
+        }
+
+        /* Symbols */
+        .corner {
+            position: absolute;
+            font-size: 26px;
+            font-weight: bold;
+        }
+
+        .top-left {
+            top: 12px;
+            left: 14px;
+        }
+
+        .bottom-right {
+            bottom: 12px;
+            right: 14px;
+            transform: rotate(180deg);
+        }
+
+        .center-symbol {
+            position: absolute;
+            font-size: 64px;
+            opacity: 0.12;
+        }
+
+        /* Theme colors */
+        .school {
+            color: #2980b9;
+        }
+
+        .friendship {
+            color: #c0392b;
+        }
+
+        .civic {
+            color: #27ae60;
+        }
+
+        .safety {
+            color: #d35400;
+        }
+
+        .digital {
+            color: #5f27cd;
+        }
+
+        .values {
+            color: #2c3e50;
+        }
+
+        button {
+            padding: 12px 26px;
+            font-size: 17px;
+            border: none;
+            border-radius: 10px;
+            background: #2c3e50;
+            color: #fff;
+            cursor: pointer;
+        }
+
+        .info {
+            margin-top: 8px;
+            font-size: 14px;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <h1>🃏 What Would YOU Do?</h1>
+
+        <div class="card" id="card">
+            <div class="corner top-left" id="tl"></div>
+            <div class="center-symbol" id="center"></div>
+            <div class="corner bottom-right" id="br"></div>
+            <div id="text">🎲 Roll the dice to begin</div>
+        </div>
+
+        <button onclick="rollDice()">🎲 Roll the Dice</button>
+
+        <div class="info" id="info">Remaining cards: 35</div>
+    </div>
+
+    <script>
+        let cards = [
+            { text: "You see a classmate being bullied. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "Your friend asks you to copy in an exam. What would YOU do?", theme: "school", symbol: "♠" },
+            { text: "You find money in the playground. What would YOU do?", theme: "values", symbol: "★" },
+            { text: "Someone throws garbage on the road. What would YOU do?", theme: "civic", symbol: "♣" },
+            { text: "You see water being wasted in school. What would YOU do?", theme: "civic", symbol: "♣" },
+            { text: "Your friend breaks school property and hides it. What would YOU do?", theme: "school", symbol: "♠" },
+            { text: "A new student sits alone during lunch. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "Someone spreads a rumour about a classmate. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "You receive a rude message in a group chat. What would YOU do?", theme: "digital", symbol: "⌘" },
+            { text: "Your friends make fun of a weak student. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "You see cheating during a test. What would YOU do?", theme: "school", symbol: "♠" },
+            { text: "A stranger offers you gifts. What would YOU do?", theme: "safety", symbol: "♦" },
+            { text: "You see public property being damaged. What would YOU do?", theme: "civic", symbol: "♣" },
+            { text: "Someone jumps the queue in a public place. What would YOU do?", theme: "civic", symbol: "♣" },
+            { text: "You notice electricity wasted in an empty classroom. What would YOU do?", theme: "civic", symbol: "♣" },
+            { text: "You see unsafe road crossing. What would YOU do?", theme: "safety", symbol: "♦" },
+            { text: "Your friend asks you to lie. What would YOU do?", theme: "values", symbol: "★" },
+            { text: "You feel addicted to mobile games. What would YOU do?", theme: "digital", symbol: "⌘" },
+            { text: "You see online bullying. What would YOU do?", theme: "digital", symbol: "⌘" },
+            { text: "You get credit for work you didn’t do. What would YOU do?", theme: "values", symbol: "★" },
+            { text: "You break something accidentally at home. What would YOU do?", theme: "values", symbol: "★" },
+            { text: "You see unfair treatment of someone. What would YOU do?", theme: "values", symbol: "★" },
+            { text: "A student is afraid to speak in class. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "Someone laughs at another student’s appearance. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "Your group excludes one student. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "You notice a water leak in the washroom. What would YOU do?", theme: "civic", symbol: "♣" },
+            { text: "You receive fake news online. What would YOU do?", theme: "digital", symbol: "⌘" },
+            { text: "You see a friend riding without a helmet. What would YOU do?", theme: "safety", symbol: "♦" },
+            { text: "You make a mistake that affects others. What would YOU do?", theme: "values", symbol: "★" },
+            { text: "Someone asks for help but others ignore. What would YOU do?", theme: "values", symbol: "★" },
+            { text: "You see teasing that hurts feelings. What would YOU do?", theme: "friendship", symbol: "♥" },
+            { text: "You notice classroom rules being ignored. What would YOU do?", theme: "school", symbol: "♠" },
+            { text: "You see food being wasted. What would YOU do?", theme: "civic", symbol: "♣" },
+            { text: "A friend shares private photos without consent. What would YOU do?", theme: "digital", symbol: "⌘" },
+            { text: "You see someone damaging nature. What would YOU do?", theme: "civic", symbol: "♣" }
+        ];
+
+        function rollDice() {
+            if (cards.length === 0) {
+                document.getElementById("text").innerText = "✅ All cards completed!";
+                document.getElementById("info").innerText = "";
+                return;
+            }
+
+            let i = Math.floor(Math.random() * cards.length);
+            let c = cards[i];
+
+            const card = document.getElementById("card");
+            card.className = "card " + c.theme;
+
+            document.getElementById("text").innerText = c.text;
+            document.getElementById("tl").innerText = c.symbol;
+            document.getElementById("br").innerText = c.symbol;
+            document.getElementById("center").innerText = c.symbol;
+
+            cards.splice(i, 1);
+            document.getElementById("info").innerText =
+                "Remaining cards: " + cards.length;
+        }
+    </script>
+
+</body>
+
+</html>
